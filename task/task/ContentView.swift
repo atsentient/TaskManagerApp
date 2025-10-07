@@ -9,7 +9,7 @@ import SwiftUI
 import CoreData
 
 struct ContentView: View {
-
+    
     @Environment(\.managedObjectContext) private var moc
     
     @FetchRequest(
@@ -32,13 +32,13 @@ struct ContentView: View {
 
                 VStack(spacing: 0) {
                     
-                    // MARK: - Поиск
+                    // MARK: - поиск
                     TextField("Поиск задач...", text: $searchText)
                         .textFieldStyle(.roundedBorder)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
 
-                    // MARK: - Список задач
+                    // MARK: - список задач
                     List {
                         ForEach(filteredTasks, id: \.self) { task in
                             HStack(alignment: .top, spacing: 12) {
@@ -79,17 +79,20 @@ struct ContentView: View {
                             .listRowSeparator(.visible)
                             .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
                         }
-
-                        if let task = selectedTask {
-                            NavigationLink(
-                                destination: EditTaskView(task: task),
-                                isActive: $navigateToEdit
-                            ) {
-                                EmptyView()
-                            }
-                        }
                     }
                     .listStyle(.plain)
+                    
+                    // MARK: - скрытый navlink для редактирования
+                    NavigationLink(
+                        destination: Group {
+                            if let task = selectedTask {
+                                EditTaskView(task: task)
+                            }
+                        },
+                        isActive: $navigateToEdit
+                    ) {
+                        EmptyView()
+                    }
                 }
                 .background(Color(UIColor.systemBackground))
                 .navigationTitle("Задачи")
@@ -139,6 +142,11 @@ struct ContentView: View {
                     }
                 }
                 Button("Отмена", role: .cancel) {
+                    selectedTask = nil
+                }
+            }
+            .onChange(of: navigateToEdit) { newValue in
+                if !newValue {
                     selectedTask = nil
                 }
             }
