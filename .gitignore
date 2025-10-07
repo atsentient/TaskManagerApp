@@ -1,0 +1,12 @@
+# Xcode
+*.xcuserstate
+*.xcuserdatad
+xcuserdata/
+*.xcworkspace/xcuserdata/
+.DS_Store
+DerivedData/
+build/
+Pods/
+Carthage/Build/
+*.ipa
+*.dSYM.zip
